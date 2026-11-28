@@ -22,6 +22,7 @@ type Tab = BaseRecord & {
   closed: boolean;
   tableId: number;
   tableCode: string;
+  tableNumber?: number | null;
   openedAt?: string;
 };
 
@@ -146,7 +147,7 @@ export const TabGrid = () => {
             <Card key={tab.id}>
               <CardHeader className="flex flex-row items-start justify-between gap-2">
                 <div>
-                  <CardTitle>Mesa {tab.tableCode || ""}</CardTitle>
+                  <CardTitle>Mesa {tab.tableNumber ?? tab.tableCode ?? ""}</CardTitle>
                 </div>
                 <Badge variant={tab.closed ? "secondary" : "default"}>{tab.closed ? "Encerrada" : "Aberta"}</Badge>
               </CardHeader>

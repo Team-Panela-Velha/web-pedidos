@@ -3,6 +3,7 @@ import { authService } from "@/services/auth/authService";
 import { apiService } from "@/services/apiService";
 import type { UserResponse } from "@/types/user/userTypes";
 import { TOKEN_KEY } from "./constants";
+import { homeFor } from "./access";
 
 const IDENTITY_KEY = "refine-identity";
 
@@ -17,10 +18,12 @@ export const authProvider: AuthProvider = {
     try {
       const response = await authService.login({ email, password });
       sessionStorage.setItem(TOKEN_KEY, response.token);
-      sessionStorage.setItem(IDENTITY_KEY, JSON.stringify({
+      // /auth/me carries the "root" flag the users page needs; the login response does not.
+      const me = await apiService.get<UserResponse>("/auth/me").catch(() => ({
         id: response.id, name: response.name, email: response.email, role: response.role,
       }));
-      return { success: true, redirectTo: "/" };
+      sessionStorage.setItem(IDENTITY_KEY, JSON.stringify(me));
+      return { success: true, redirectTo: homeFor(response.role) };
     } catch (error) {
       clearSession();
       const status = (error as { status?: number }).status;
