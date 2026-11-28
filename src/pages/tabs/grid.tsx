@@ -192,7 +192,12 @@ export const TabGrid = () => {
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-4">
                 <div><p className="font-medium">Mesa {selectedTab.tableCode || ""}</p><p className="text-sm text-muted-foreground">{selectedTab.closed ? "Encerrada" : "Aberta"}</p></div>
-                <p className="font-heading text-xl font-bold">{currency.format(Number(selectedTab.totalValue) || 0)}</p>
+                <div className="text-right">
+                  <p className="text-sm text-muted-foreground">Subtotal {currency.format(selectedTab.subtotal || 0)}</p>
+                  <p className="text-sm text-muted-foreground">Taxa de serviço ({((selectedTab.serviceFeeRate || 0) * 100).toFixed(0)}%) {currency.format(selectedTab.serviceFeeAmount || 0)}</p>
+                  {selectedTab.discountAmount > 0 && <p className="text-sm text-muted-foreground">Desconto ({(selectedTab.discountRate * 100).toFixed(0)}%) −{currency.format(selectedTab.discountAmount)}</p>}
+                  <p className="font-heading text-xl font-bold">Total {currency.format(Number(selectedTab.totalValue) || 0)}</p>
+                </div>
               </div>
               {tabOrders.length === 0 ? (
                 <p className="rounded-xl border p-6 text-center text-sm text-muted-foreground">Esta comanda ainda não possui pedidos.</p>
@@ -201,7 +206,7 @@ export const TabGrid = () => {
                   {order.items?.map((item) => (
                     <div key={item.id} className="border-t pt-3 text-sm">
                       <div className="flex justify-between gap-3"><span>{item.quantity}× {item.productName}</span><span>{currency.format((Number(item.unitPriceSnapshot) || 0) * item.quantity)}</span></div>
-                      {item.extras?.length > 0 && <p className="mt-1 text-muted-foreground">Adicionais: {item.extras.map((extra) => extra.name).join(", ")}</p>}
+                      {item.extras?.length > 0 && <p className="mt-1 text-muted-foreground">Adicionais: {item.extras.map((extra) => `${extra.name} × ${extra.quantity ?? 1}`).join(", ")}</p>}
                       {item.observation && <p className="mt-1 text-muted-foreground">Observação: {item.observation}</p>}
                       <p className="mt-1 text-xs text-muted-foreground">Status: {item.status.replaceAll("_", " ")}</p>
                     </div>

@@ -7,7 +7,7 @@ export interface OrderItemRequest {
   orderId?: number;
   quantity?: number;
   observation?: string;
-  extraIds?: number[];
+  extras?: { extraId: number; quantity: number }[];
 }
 
 export interface OrderItemResponse {

@@ -10,6 +10,12 @@ export interface TabRequest {
 export interface TabResponse {
   id: number;
   totalValue: number;
+  subtotal: number;
+  serviceFeeRate: number;
+  serviceFeeAmount: number;
+  discountBase: number;
+  discountRate: number;
+  discountAmount: number;
   closed: boolean;
   tableId: number;
   tableCode: string;

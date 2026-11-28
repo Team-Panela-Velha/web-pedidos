@@ -19,6 +19,13 @@ export interface OrderResponse {
   tableCode: string | null;
   tabClosed: boolean | null;
   status: OrderStatus;
+  subtotal?: number;
+  serviceFeeRate?: number;
+  serviceFeeAmount?: number;
+  discountBase?: number;
+  discountRate?: number;
+  discountAmount?: number;
+  totalValue?: number;
 }
 
 export interface KitchenOrderPage {

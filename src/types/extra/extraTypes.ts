@@ -7,4 +7,5 @@ export interface ExtraResponse {
   id: number;
   name: string;
   price: number;
+  quantity?: number;
 }
