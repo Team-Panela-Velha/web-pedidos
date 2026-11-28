@@ -47,18 +47,17 @@ export const OrdersPage = () => {
     return () => window.clearInterval(refreshTimer);
   }, [loadOrders]);
 
-  const changeStatus = async (id: number, status: OrderResponse["status"]) => {
-    if (status === "CANCELLED" && !window.confirm("Deseja cancelar este pedido?")) return;
+  const markDelivered = async (id: number) => {
     setDeliveringId(id);
     try {
-      const updated = await orderService.updateStatus(id, status);
+      const updated = await orderService.markDelivered(id);
       setData((current) => current ? {
         ...current,
         content: current.content.map((order) => order.id === updated.id ? updated : order),
       } : current);
-      open?.({ message: `Pedido atualizado: ${statusLabels[status]}`, type: "success" });
+      open?.({ message: "Pedido marcado como entregue", type: "success" });
     } catch (cause) {
-      open?.({ message: "Não foi possível atualizar o pedido", description: String(cause), type: "error" });
+      open?.({ message: "Não foi possível marcar o pedido como entregue", description: String(cause), type: "error" });
     } finally {
       setDeliveringId(null);
     }
@@ -113,18 +112,14 @@ export const OrdersPage = () => {
                     </li>
                   ))}
                 </ul>
-                {order.status === "DELIVERED" ? (
+                {order.delivered ? (
                   <p className="flex items-center gap-2 text-sm font-medium text-success">
                     <Check className="size-4" /> Entregue em {order.deliveredAt ? date.format(new Date(order.deliveredAt)) : "data indisponível"}
                   </p>
-                ) : order.status === "CANCELLED" ? <p className="text-sm font-medium">Pedido cancelado</p> : (
-                  <div className="flex flex-wrap gap-2">
-                    {order.status === "RECEIVED" && <Button disabled={deliveringId !== null} onClick={() => void changeStatus(order.id, "IN_PREPARATION")}>Iniciar preparo</Button>}
-                    {order.status === "IN_PREPARATION" && <Button disabled={deliveringId !== null} onClick={() => void changeStatus(order.id, "READY")}>Marcar pronto</Button>}
-                    {order.status === "READY" && <Button disabled={deliveringId !== null} onClick={() => void changeStatus(order.id, "DELIVERED")}>Marcar como entregue</Button>}
-                    {(order.status === "RECEIVED" || order.status === "IN_PREPARATION") && <Button variant="destructive" disabled={deliveringId !== null} onClick={() => void changeStatus(order.id, "CANCELLED")}>Cancelar</Button>}
-                    {deliveringId === order.id && <Loader2 className="size-5 animate-spin self-center" aria-label="Salvando pedido" />}
-                  </div>
+                ) : (
+                  <Button className="w-full" disabled={deliveringId !== null} onClick={() => void markDelivered(order.id)}>
+                    {deliveringId === order.id ? <><Loader2 className="mr-2 size-4 animate-spin" /> Salvando...</> : "Marcar como entregue"}
+                  </Button>
                 )}
               </CardContent>
             </Card>

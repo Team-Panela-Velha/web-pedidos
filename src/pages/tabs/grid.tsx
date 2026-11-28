@@ -192,7 +192,7 @@ export const TabGrid = () => {
           ) : selectedTab && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-4">
-                <div><p className="font-medium">Mesa {selectedTab.tableCode || ""}</p><p className="text-sm text-muted-foreground">{selectedTab.closed ? "Encerrada" : "Aberta"}</p></div>
+                <div><p className="font-medium">Mesa {selectedTab.tableNumber ?? selectedTab.tableCode ?? ""}</p><p className="text-sm text-muted-foreground">{selectedTab.closed ? "Encerrada" : "Aberta"}</p></div>
                 <div className="text-right">
                   <p className="text-sm text-muted-foreground">Subtotal {currency.format(selectedTab.subtotal || 0)}</p>
                   <p className="text-sm text-muted-foreground">Taxa de serviço ({((selectedTab.serviceFeeRate || 0) * 100).toFixed(0)}%) {currency.format(selectedTab.serviceFeeAmount || 0)}</p>

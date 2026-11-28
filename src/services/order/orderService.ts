@@ -46,10 +46,6 @@ class OrderService {
   markDelivered(id: number): Promise<OrderResponse> {
     return apiService.patch<OrderResponse>(`/orders/${id}/delivered`);
   }
-
-  updateStatus(id: number, status: OrderResponse["status"]): Promise<OrderResponse> {
-    return apiService.patch<OrderResponse>(`/orders/${id}/status`, { status });
-  }
 }
 
 export const orderService = new OrderService();
