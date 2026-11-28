@@ -19,6 +19,8 @@ export interface OrderItemResponse {
   quantity: number;
   observation: string;
   unitPriceSnapshot: number;
+  /** Item total including extras, computed by the API. */
+  lineTotal?: number;
   status: OrderStatus;
   extras: ExtraResponse[];
 }

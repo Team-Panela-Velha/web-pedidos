@@ -206,7 +206,7 @@ export const TabGrid = () => {
                 <section key={order.id} className="space-y-3 rounded-xl border p-4">
                   {order.items?.map((item) => (
                     <div key={item.id} className="border-t pt-3 text-sm">
-                      <div className="flex justify-between gap-3"><span>{item.quantity}× {item.productName}</span><span>{currency.format((Number(item.unitPriceSnapshot) || 0) * item.quantity)}</span></div>
+                      <div className="flex justify-between gap-3"><span>{item.quantity}× {item.productName}</span><span>{currency.format(Number(item.lineTotal ?? (Number(item.unitPriceSnapshot) || 0) * item.quantity))}</span></div>
                       {item.extras?.length > 0 && <p className="mt-1 text-muted-foreground">Adicionais: {item.extras.map((extra) => `${extra.name} × ${extra.quantity ?? 1}`).join(", ")}</p>}
                       {item.observation && <p className="mt-1 text-muted-foreground">Observação: {item.observation}</p>}
                       <p className="mt-1 text-xs text-muted-foreground">Status: {item.status.replaceAll("_", " ")}</p>
